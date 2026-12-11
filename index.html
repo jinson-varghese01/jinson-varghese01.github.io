@@ -3,14 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — Nothing Here</title>
+  <title>Jinson Varghese — Official Operating Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0a0a0a;
-      --fg: #f5f5f7;
-      --muted: #86868b;
-      --border: #2c2c2e;
-      --accent: #ffffff;
+      --bg: #fffdf5;
+      --ink: #111111;
+      --yellow: #ffd60a;
+      --lime: #b5ff5c;
+      --coral: #ff7b72;
+      --sky: #70d6ff;
+      --purple: #d8b4fe;
+      --white: #ffffff;
     }
 
     * {
@@ -21,178 +27,481 @@
 
     body {
       background-color: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background-image: radial-gradient(#111111 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100dvh;
+      padding: 1.5rem 1rem 3.5rem;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 440px;
       width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
     }
 
-    .error-code {
+    /* Brutalist Card Base */
+    .card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.35rem;
+      box-shadow: 5px 5px 0px var(--ink);
+      transition: transform 0.15s ease;
+    }
+
+    /* Top Marquee Pill */
+    .top-badge {
+      align-self: flex-start;
+      background: var(--lime);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-family: 'Space Mono', monospace;
       font-size: 0.75rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-      font-weight: 600;
-    }
-
-    h1 {
-      font-size: clamp(1.85rem, 6vw, 2.5rem);
       font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
+      box-shadow: 3px 3px 0px var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
-    .subtitle {
-      font-size: 1rem;
-      line-height: 1.5;
-      color: var(--muted);
-      margin-bottom: 2.25rem;
+    .dot {
+      width: 9px;
+      height: 9px;
+      background: #ff2a2a;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      animation: blink 1.2s infinite;
     }
 
-    /* Fake 99% Loading Bar */
-    .loader-box {
-      margin-bottom: 2.25rem;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 4px;
-      background: #1c1c1e;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 0.75rem;
-    }
-
-    .progress-fill {
-      width: 99%;
-      height: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-      animation: pulse 2.2s infinite ease-in-out;
-    }
-
-    @keyframes pulse {
+    @keyframes blink {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
+      50% { opacity: 0.2; }
     }
 
-    .status-text {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* Hero Card */
+    .hero-card {
+      background: var(--yellow);
+    }
+
+    .hero-card h1 {
+      font-size: 2.15rem;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      line-height: 1.45;
+      font-weight: 500;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Interactive Brain Tabs Widget */
+    .brain-box {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 0.95rem;
+    }
+
+    .brain-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .tab-pill {
+      background: var(--coral);
+      border: 2px solid var(--ink);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .brain-status {
+      font-size: 0.86rem;
+      margin-bottom: 0.85rem;
+      min-height: 2.4em;
+      line-height: 1.35;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    button {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 0.65rem 0.9rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      flex: 1;
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-close-tab {
+      background: var(--sky);
+      color: var(--ink);
+    }
+
+    .btn-vibe {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: 'Space Mono', monospace;
       font-size: 0.8rem;
-      color: var(--muted);
-      min-height: 1.2em;
-      transition: opacity 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      display: inline-block;
+      background: var(--ink);
+      color: var(--white);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
     }
 
-    /* Minimalist Pill Buttons */
-    .actions {
+    /* Personality Stickers */
+    .personality-card {
+      background: var(--sky);
+    }
+
+    .stickers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .sticker {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 0.6rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 3px 3px 0px var(--ink);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+    }
+
+    .sticker:nth-child(1) { transform: rotate(-1.5deg); background: var(--yellow); }
+    .sticker:nth-child(2) { transform: rotate(1.5deg); background: var(--coral); }
+    .sticker:nth-child(3) { transform: rotate(-1deg); background: var(--lime); }
+
+    .sticker:active {
+      transform: scale(0.95) rotate(0deg);
+    }
+
+    .sticker-note {
+      margin-top: 0.85rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.75);
+      border: 2px dashed var(--ink);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+    }
+
+    /* Achievements List */
+    .achievements-card {
+      background: var(--white);
+    }
+
+    .ach-list {
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
-      align-items: center;
     }
 
-    button, a.btn {
-      width: 100%;
-      max-width: 260px;
-      padding: 0.85rem 1.5rem;
-      border-radius: 999px;
+    .ach-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 0.75rem;
+    }
+
+    .ach-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .ach-item:nth-child(2) .ach-icon { background: var(--purple); }
+    .ach-item:nth-child(3) .ach-icon { background: var(--coral); }
+    .ach-item:nth-child(4) .ach-icon { background: var(--lime); }
+    .ach-item:nth-child(5) .ach-icon { background: var(--sky); }
+
+    .ach-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.25;
+    }
+
+    .ach-sub {
+      font-size: 0.8rem;
+      color: #444;
+      margin-top: 0.15rem;
+    }
+
+    /* Interesting Facts */
+    .facts-card {
+      background: var(--purple);
+    }
+
+    .fact-bubble {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
       font-size: 0.92rem;
       font-weight: 500;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-      text-decoration: none;
-      display: inline-block;
+      line-height: 1.4;
+      box-shadow: 3px 3px 0px var(--ink);
     }
 
-    button:active, a.btn:active {
-      transform: scale(0.97);
+    .fact-bubble:last-child {
+      margin-bottom: 0;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #000000;
-      border: none;
+    .fact-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #555;
+      display: block;
+      margin-bottom: 0.25rem;
     }
 
-    .btn-secondary {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
+    /* 2-Hour Discussion Simulator */
+    .sim-card {
+      background: var(--coral);
+      text-align: center;
     }
 
-    .btn-secondary:hover {
-      color: var(--fg);
-      border-color: #555;
+    .sim-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .sim-card p {
+      font-size: 0.88rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .sim-output {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 0.75rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      margin-top: 0.8rem;
+      display: none;
     }
 
     footer {
-      position: fixed;
-      bottom: 1.25rem;
-      font-size: 0.72rem;
-      color: #48484a;
-      letter-spacing: 0.04em;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      padding-top: 0.5rem;
+      color: #333;
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <div class="error-code">Error 404 • Bio Not Found</div>
+    <div class="top-badge">
+      <span class="dot"></span>
+      <span>LIVE BIO • ZERO SERIOUSNESS</span>
+    </div>
 
-    <h1>Yes, this is a real website.<br>No, there is nothing here.</h1>
+    <!-- Hero + Live Brain Monitor -->
+    <section class="card hero-card">
+      <h1>Hi, I'm Jinson.<br>Welcome to the chaos.</h1>
+      <p class="hero-sub">
+        You clicked my link expecting a serious resume. Instead, here is my official operating manual.
+      </p>
 
-    <p class="subtitle">
-      Personality, achievements, and interesting facts failed to load.
-    </p>
-
-    <div class="loader-box">
-      <div class="progress-track">
-        <div class="progress-fill"></div>
+      <div class="brain-box">
+        <div class="brain-header">
+          <span>🧠 BRAIN RAM USAGE</span>
+          <span class="tab-pill" id="tab-count">99 TABS OPEN</span>
+        </div>
+        <div class="brain-status" id="brain-status">
+          Status: All 99 tabs frozen. Currently remembering a random movie dialogue from 2014.
+        </div>
+        <div class="btn-row">
+          <button class="btn-close-tab" onclick="closeTab()">Close 1 Tab</button>
+          <button class="btn-vibe" onclick="checkVibe()">Vibe Check</button>
+        </div>
       </div>
-      <div class="status-text" id="status">Loading bio... 99% (stuck since 2024)</div>
-    </div>
+    </section>
 
-    <div class="actions">
-      <button class="btn-primary" onclick="reloadBio()">Reload Bio</button>
-      <a class="btn btn-secondary" href="https://youtu.be/7wtfhZwyrcc?si=E3ahUivGhFFUqEK7">Leave Immediately</a>
-    </div>
+    <!-- Personality Section -->
+    <section class="card personality-card">
+      <div class="section-title">⚡ Personality</div>
+      <div class="stickers">
+        <div class="sticker" onclick="stickerMsg('Curious Soul: Will ask 47 follow-up questions about a 2-sentence story.')">🧐 Curious Soul</div>
+        <div class="sticker" onclick="stickerMsg('Professional Overthinker: Still analyzing a text sent 3 weeks ago.')">🌀 Professional Overthinker</div>
+        <div class="sticker" onclick="stickerMsg('Comedy Department: Laughing at my own jokes before finishing them.')">🎭 Comedy Department</div>
+      </div>
+      <div class="sticker-note" id="sticker-note">
+        👆 Tap any sticker above to inspect the side effects.
+      </div>
+    </section>
+
+    <!-- Prestigious Achievements -->
+    <section class="card achievements-card">
+      <div class="section-title">🏆 Hall of Fame</div>
+      <div class="ach-list">
+        <div class="ach-item">
+          <div class="ach-icon">🏏</div>
+          <div>
+            <div class="ach-title">2x Champion in Gully Cricket</div>
+            <div class="ach-sub">One-tip one-hand specialist. Retired at peak form.</div>
+          </div>
+        </div>
+
+        <div class="ach-item">
+          <div class="ach-icon"> grammy </div>
+          <div>
+            <div class="ach-title">5x Grammy Award Winner (Show Watched)</div>
+            <div class="ach-sub">Critiqued every outfit from the comfort of my couch.</div>
+          </div>
+        </div>
+
+        <div class="ach-item">
+          <div class="ach-icon">🔥</div>
+          <div>
+            <div class="ach-title">Watched Salaar — First Day First Show</div>
+            <div class="ach-sub">Survived peak theatre decibels. Certified adrenaline veteran.</div>
+          </div>
+        </div>
+
+        <div class="ach-item">
+          <div class="ach-icon">👑</div>
+          <div>
+            <div class="ach-title">Admin of 2 WhatsApp Groups</div>
+            <div class="ach-sub">Heavy is the head that wears the "Delete for Everyone" crown.</div>
+          </div>
+        </div>
+
+        <div class="ach-item">
+          <div class="ach-icon">🎓</div>
+          <div>
+            <div class="ach-title">Went to NIT Warangal</div>
+            <div class="ach-sub">Purely to meet a friend. Still counts for campus vibes.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interesting Facts -->
+    <section class="card facts-card">
+      <div class="section-title">💡 Interesting Facts</div>
+      <div class="fact-bubble">
+        <span class="fact-tag">FACT #01 • CONVERSATION STRETCHER</span>
+        I have the talent to turn a simple conversation into a 2-hour discussion.
+      </div>
+      <div class="fact-bubble">
+        <span class="fact-tag">FACT #02 • HARDWARE LIMITATION</span>
+        My brain has 99 tabs open, and none of them are responding.
+      </div>
+      <div class="fact-bubble">
+        <span class="fact-tag">FACT #03 • SELECTIVE STORAGE</span>
+        I can remember movie dialogues better than important dates.
+      </div>
+    </section>
+
+    <!-- Interactive Discussion Simulator -->
+    <section class="card sim-card">
+      <h2>⏱️ Start a "Quick 2-Minute Chat"</h2>
+      <p>Warning: Saying "hi" may result in a 2-hour deep dive.</p>
+      <button style="background: var(--yellow); width: 100%;" onclick="startChat()">Say "Hey, got a minute?"</button>
+      <div class="sim-output" id="sim-output"></div>
+    </section>
+
+    <footer>
+      MADE WITH 0% SERIOUSNESS • JINSON VARGHESE
+    </footer>
   </main>
 
-  <footer>ZERO INFORMATION PROVIDED</footer>
-
   <script>
-    const excuses = [
-      "Still 99%. Server busy overthinking.",
-      "Error: Asking Mom what my hobbies are...",
-      "Nice try. There is genuinely nothing here.",
-      "Loading failed: Too lazy to write an 'About Me'.",
-      "404: Cool backstory not found.",
-      "Stop clicking. Go outside."
+    // Fix Grammy icon text cleanly
+    document.querySelectorAll('.ach-icon')[1].textContent = '🎤';
+
+    let tabs = 99;
+    const vibes = [
+      "Status: Forgot someone's birthday, remembered an entire scene from 2012.",
+      "Status: Turning 'What should we eat?' into a 45-minute debate.",
+      "Status: Overthinking why someone replied with 'k.' instead of 'ok'.",
+      "Status: Running on 2% battery and pure comedy.",
+      "Status: All 99 tabs frozen. Do not restart."
     ];
+    let vibeIndex = 0;
 
-    let index = 0;
+    function closeTab() {
+      tabs += 3;
+      document.getElementById('tab-count').textContent = tabs + " TABS OPEN";
+      document.getElementById('brain-status').textContent =
+        "Error: Tried to close 1 tab, accidentally opened 3 more overthinking threads.";
+    }
 
-    function reloadBio() {
-      const statusEl = document.getElementById("status");
-      statusEl.style.opacity = 0;
-      setTimeout(() => {
-        statusEl.textContent = excuses[index % excuses.length];
-        statusEl.style.opacity = 1;
-        index++;
-      }, 150);
+    function checkVibe() {
+      document.getElementById('brain-status').textContent = vibes[vibeIndex % vibes.length];
+      vibeIndex++;
+    }
+
+    function stickerMsg(text) {
+      document.getElementById('sticker-note').textContent = text;
+    }
+
+    const chatStages = [
+      "00:02 — 'Hey! Just wanted to ask one quick thing...'",
+      "00:45 — Somehow discussing Salaar's background score.",
+      "01:30 — Debating gully cricket rules from 2016.",
+      "02:05 — 'Anyway, what was your original question?'"
+    ];
+    let stage = 0;
+
+    function startChat() {
+      const box = document.getElementById('sim-output');
+      box.style.display = 'block';
+      box.textContent = chatStages[stage % chatStages.length];
+      stage++;
     }
   </script>
 </body>
